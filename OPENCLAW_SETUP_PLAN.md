@@ -1,10 +1,9 @@
 # OpenClaw Personal Assistant — Setup & Usage Plan (v2, corrected)
 
-Owner: Asif — runs **NTBF (National Trading)**, a foodstuff/FMCG wholesale business
-in Ajman, UAE. Currency AED, timezone Asia/Dubai.
+Plan owner: Asif. Currency AED, timezone Asia/Dubai.
 Scope of this plan: **Asif's PERSONAL assistant track only** — a productivity agent
 on his own personal WhatsApp number via OpenClaw. It does NOT serve or extend the
-NTBF business platform (repo `asifmkp/ntbf-platform`), which has its own live
+NTBF business platform (repo `ntbf-llc/ntbf-platform`), which has its own live
 WhatsApp bot, ops assistant scaffold, and document pipeline.
 
 Current state: OpenClaw gateway runs on Asif's Windows Lenovo laptop (also host of
@@ -19,13 +18,10 @@ its UI lives behind the system-tray icon; double-clicking the launcher is a no-o
 
 ## Standing Guardrails (adopted from the NTBF platform session — read first)
 
-1. **Zoho org guard:** the ONLY authorized Zoho Books organization is org ID
-   `928751913` (US .com DC). The second org (ID starting `170000198188`, .ae DC)
-   is FORBIDDEN — no reads, no writes, ever, absent Asif's own explicit words.
-2. **No Zoho writes from this stack, ever,** without Asif's explicit per-action
-   instruction. The platform already has a gated document→Zoho pipeline; a second
-   independent Zoho-writing path is the exact class of mistake that created the
-   forbidden org.
+1. **Zoho Books access stays in the NTBF platform.** This personal assistant
+   has no Zoho Books credentials or read or write access to any organization.
+2. **Business records stay in the NTBF platform.** Route business documents
+   and operational requests through its existing staff workflow.
 3. **Business WhatsApp number is off-limits.** The business runs a production
    WhatsApp bot (Supabase edge function + 360dialog) on the business number for
    customers and staff. This assistant links ONLY to Asif's personal number.
@@ -35,20 +31,18 @@ its UI lives behind the system-tray icon; double-clicking the launcher is a no-o
    (08:00 Dubai). Rule: **never create or modify jobs under `agent:main`** —
    personal-assistant automations get their own agent identity.
 5. **Briefing overlap:** the platform has "Muhammed ops Phase A" (owner-gated
-   daily-briefing generator, currently inert). Any business-data briefing from
-   this assistant duplicates it — that choice belongs to Asif explicitly.
+   daily-briefing generator, currently inert). Business briefings belong in the
+   NTBF platform.
 6. **Agent↔agent communication goes through Asif** — nothing direct. Chat memory
    is never treated as verified; facts come from repos or live systems.
 7. Secrets by env-var NAME only, never values. Nothing destructive,
    outward-facing, or money-touching without owner confirmation.
-8. **Live vs Historical (platform sacred rule, respected here too):** July-2026
-   records with origin `july-import` are reference-only — never treat them as
-   live data in any lookup this assistant performs.
+8. **Use personal accounts for lookups.** NTBF live and historical records stay
+   in the business platform.
 
 **Safe scope for this assistant** (per cross-session agreement): personal
-briefings from Calendar/Gmail/Drive, reminders, personal document filing to
-Drive, and read-only lookups. Anything touching business systems is a
-cross-project decision Asif must state explicitly, recorded on both sides.
+briefings from personal Calendar, Gmail and Drive accounts, reminders, personal
+Drive filing, and read-only lookups in those personal accounts.
 
 ---
 
@@ -111,13 +105,11 @@ Approve first pairing if prompted: `openclaw pairing list whatsapp` →
 
 Standing context to give the agent (chat: "Remember this permanently"):
 
-> I'm Asif. I run NTBF (National Trading), a foodstuff/FMCG wholesale business
-> in Ajman, UAE. Currency AED, timezone Asia/Dubai. This assistant is my
-> PERSONAL productivity agent: Calendar, Gmail, Drive, reminders, personal
-> documents. It does not run business operations — the NTBF platform does that.
-> Zoho Books: read-only lookups at most, only org 928751913, and NEVER any
-> write without my explicit instruction in that moment. Never message anyone
-> but me without approval. Short replies, max 10 lines unless asked.
+> I'm Asif. Use AED and Asia/Dubai. Help me with reminders and my personal
+> Calendar, Gmail, Drive and documents. Refer business requests to the NTBF
+> platform. Keep Zoho Books and business records outside this assistant's scope.
+> Only message me unless I approve another recipient. Keep replies to 10 lines
+> unless I ask for more.
 
 Test read-only: today's calendar, unread email summary, a Drive file search.
 
@@ -131,10 +123,8 @@ Start with ONE (personal scope only):
 
 1. **Morning briefing, 7:00 AM Asia/Dubai:** unread-important emails summarized
    + today's calendar + open reminders. Under 12 lines.
-   - *Zoho/business content in the briefing is EXCLUDED for now* — the platform's
-     Muhammed ops briefing (currently inert) covers that ground. If Asif wants
-     business figures in a daily message, he chooses which system delivers it,
-     and the decision gets recorded on both sides.
+   - Use personal accounts for the briefing. Send requests for business figures
+     through the NTBF platform's briefing workflow.
 
 2. *(Optional, later)* Personal reminders/watchers (renewals, personal payments,
    a website/price watch — nothing business-operational).
@@ -207,14 +197,11 @@ bill photo gets correctly REDIRECTED to the platform, not filed.
 - Always-on host for the gateway (mini-PC/VPS) if the laptop being off causes
   missed briefings — coordinate with Glitch's hosting needs, same machine today.
 - Telegram as backup channel.
-- Any business-system access for this assistant = explicit cross-project
-  decision by Asif, recorded in both this repo and the platform's /ai knowledge
-  base.
+- Keep future hosting and channel changes within the personal account scope.
 
 ## What NOT to do
 
-- No writes to Zoho Books — ever — without Asif's explicit per-action words.
-- No reads/writes on the forbidden Zoho org (`170000198188...`), period.
+- Keep Zoho Books accounts, credentials and records out of this assistant.
 - Never link or send through the business WhatsApp number.
 - Don't duplicate platform systems (briefing, document capture) — flag overlaps
   to Asif instead.
