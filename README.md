@@ -19,3 +19,6 @@ todo help            # Show help
 ```
 
 Tasks are stored in `~/.muhammed-todo/tasks.json`.
+
+The first saved change upgrades older task files while preserving their current
+task IDs. After the upgrade, deleting a task leaves its ID reserved.
